@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Visual limpo: fundo branco, cinzas suaves, bordas finas, cantos arredondados
+   e o azul do app (o dos ✓✓ lidos) como única cor. */
+@theme {
+  --color-paper: #ffffff;
+  --color-soft: #f5f6f8;
+  --color-line: #e7e8ec;
+  --color-ink: #0f1115;
+  --color-muted: #5b6170;
+  --color-faint: #8b909c;
+  --color-blue: #2f6fed;
+  --color-blue-dark: #1f5bd6;
+  --color-blue-soft: #eaf1ff;
+  --color-green: #138a52;
+  --color-green-soft: #e3f4ea;
+
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-logo: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* Botões em pílula */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.btn-primary { background: var(--color-blue); color: #fff; }
+.btn-primary:hover { background: var(--color-blue-dark); }
+.btn-outline { background: var(--color-paper); border: 1px solid var(--color-line); color: var(--color-ink); }
+.btn-outline:hover { border-color: #cfd2d9; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
