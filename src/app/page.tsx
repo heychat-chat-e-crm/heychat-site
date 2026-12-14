@@ -1,44 +1,60 @@
 import type { ReactNode } from "react";
 import {
-  ArrowRight, ArrowLeftRight, Check, Globe, History, Lock, MessageCircle, Mic, ShieldCheck, Smartphone, UserCheck, Users,
+  ArrowRight, ArrowLeftRight, Bot, CalendarCheck, Check, ClipboardList, Clock, EyeOff, GraduationCap, Headphones,
+  LineChart, Lock, MessageCircle, Mic, Repeat, Search, ShieldCheck, UserMinus, Users, Workflow, Wrench,
 } from "lucide-react";
 import { InboxDemo } from "@/components/InboxDemo";
 import { Logo } from "@/components/Logo";
 import { whatsappUrl } from "@/config";
 
 const NAV = [
-  { href: "#recursos", label: "Recursos" },
-  { href: "#como-funciona", label: "Como funciona" },
-  { href: "#planos", label: "Planos" },
+  { href: "#problemas", label: "Problemas" },
+  { href: "#como-trabalhamos", label: "Como trabalhamos" },
+  { href: "#incluso", label: "O que inclui" },
   { href: "#duvidas", label: "Dúvidas" },
 ];
 
-const PROMISES = [
-  { icon: Smartphone, text: "Usa o número que a empresa já tem." },
-  { icon: Globe, text: "Abre no navegador, sem instalar nada." },
-  { icon: UserCheck, text: "Cada conversa tem um responsável." },
-  { icon: Lock, text: "Cada setor vê só o que é dele." },
+const PROBLEMS = [
+  { icon: Clock, title: "Cliente esperando resposta", text: "Quem demora a responder perde a venda para o concorrente, e ninguém vê isso acontecer.", fix: "Cada conversa tem um responsável, e a automação responde na hora." },
+  { icon: EyeOff, title: "Gestor no escuro", text: "O que acontece no WhatsApp fica no celular de cada um. Não dá para acompanhar nem cobrar.", fix: "Todas as conversas num lugar só, por setor, com histórico de quem fez o quê." },
+  { icon: UserMinus, title: "Vendedor sai e leva os clientes", text: "A carteira de clientes vai embora junto com o celular da pessoa.", fix: "O número e as conversas são da empresa. Saiu, você tira o acesso." },
+  { icon: Repeat, title: "Trabalho repetido o dia todo", text: "Horário, preço, segunda via, agendamento: o time gasta horas respondendo a mesma coisa.", fix: "Automações e IA cuidam do que se repete, e o time fica com o que vende." },
+  { icon: ClipboardList, title: "Orçamento esquecido", text: "O cliente pediu orçamento, sumiu, e ninguém voltou a falar com ele.", fix: "Negócios e tarefas ligados à conversa, para ninguém cair no esquecimento." },
 ];
 
 const STEPS = [
-  { title: "Conecte o número", text: "Leia um QR code com o WhatsApp da empresa, como no WhatsApp do computador." },
-  { title: "Chame o time", text: "Convide as pessoas, cada uma com o próprio acesso, e separe por setor." },
-  { title: "Atendam juntos", text: "As conversas chegam para o time e ninguém responde a mesma pessoa duas vezes." },
+  { icon: Search, title: "Diagnóstico", text: "Entendemos como a sua empresa atende e vende hoje, onde perde clientes e o que dá para automatizar." },
+  { icon: Workflow, title: "Implantação", text: "Conectamos os números da empresa, montamos setores, automações sob medida e a IA com o jeito de falar de vocês." },
+  { icon: GraduationCap, title: "Treinamento", text: "Turmas para quem atende e uma turma para os gestores, para cada um saber o seu papel no dia a dia." },
+  { icon: LineChart, title: "Acompanhamento", text: "Ficamos junto depois de ligar e, todo mês, olhamos os resultados com você e ajustamos o que for preciso." },
+];
+
+const INCLUDED = [
+  { icon: Search, text: "Diagnóstico do atendimento e das vendas" },
+  { icon: Workflow, text: "Automações montadas para os processos da empresa" },
+  { icon: Bot, text: "IA inclusa, treinada com as informações da empresa" },
+  { icon: Users, text: "Vários números de WhatsApp, cada um no seu setor" },
+  { icon: GraduationCap, text: "Treinamento das equipes e dos gestores" },
+  { icon: CalendarCheck, text: "Acompanhamento de perto nos primeiros 30 dias" },
+  { icon: Headphones, text: "Suporte com resposta em até 4 horas" },
+  { icon: Wrench, text: "Horas de ajuste e reunião de resultados todo mês" },
+  { icon: ShieldCheck, text: "Sistema, servidor e cópias de segurança por nossa conta" },
 ];
 
 const CONTROL = [
   { icon: Lock, title: "Cada um no seu setor", text: "Quem é de Vendas não abre a conversa do Financeiro." },
-  { icon: History, title: "Histórico de tudo", text: "Quem respondeu, transferiu ou mudou algo fica registrado por 180 dias." },
+  { icon: ClipboardList, title: "Histórico de tudo", text: "Quem respondeu, transferiu ou mudou algo fica registrado." },
   { icon: ShieldCheck, title: "Acesso protegido", text: "Senha guardada com proteção forte e acesso que expira se ficar parado." },
-  { icon: Users, title: "Os clientes ficam na empresa", text: "Se alguém sai, você tira o acesso e as conversas continuam com vocês." },
+  { icon: Users, title: "Os clientes ficam na empresa", text: "Se alguém sai, as conversas e o histórico continuam com vocês." },
 ];
 
 const FAQ = [
-  { q: "Preciso trocar de número?", a: "Não. Você conecta o número que a empresa já usa, lendo um QR code." },
-  { q: "Precisa instalar alguma coisa?", a: "Não. O HeyChat abre no navegador do computador. Cada pessoa entra com o próprio acesso." },
-  { q: "Quantas pessoas podem atender?", a: "Quantas a empresa precisar. O plano é montado pelo tamanho do seu time." },
-  { q: "E se alguém sair da empresa?", a: "Você tira o acesso da pessoa. As conversas e o histórico continuam com a empresa." },
-  { q: "Quanto custa?", a: "Depende de quantas pessoas atendem e de quantas conversas chegam por mês. Chame a gente no WhatsApp e montamos o plano com você." },
+  { q: "Vocês vendem um sistema?", a: "Não só. Vendemos a implantação: entender a sua empresa, montar as automações e a IA, treinar o time e acompanhar os resultados todo mês. O sistema HeyChat vem junto, como a ferramenta do dia a dia." },
+  { q: "Como funciona o diagnóstico?", a: "É uma conversa para entender como a empresa atende e vende pelo WhatsApp hoje. Saímos dela com os pontos onde vocês perdem clientes e o que dá para automatizar. Não tem custo." },
+  { q: "Preciso trocar de número?", a: "Não. Conectamos os números que a empresa já usa, e cada número pode mandar as conversas para um setor." },
+  { q: "A IA responde sozinha pelos clientes?", a: "Ela responde o que for combinado com vocês, como dúvidas frequentes, horário e triagem, e passa a conversa para uma pessoa quando precisa." },
+  { q: "Precisa instalar alguma coisa?", a: "Não. O HeyChat abre no navegador do computador, e cada pessoa entra com o próprio acesso." },
+  { q: "Quanto custa?", a: "Depende do tamanho da operação: quantas pessoas atendem, quantos números e quantos processos vamos automatizar. Depois do diagnóstico mandamos uma proposta sob medida." },
 ];
 
 export default function Home() {
@@ -55,27 +71,27 @@ export default function Home() {
           <nav aria-label="Seções" className="hidden gap-7 text-sm text-muted md:flex">
             {NAV.map((n) => <a key={n.href} href={n.href} className="hover:text-ink">{n.label}</a>)}
           </nav>
-          <WhatsAppButton className="px-4 py-2 text-sm" />
+          <CtaButton className="px-4 py-2 text-sm" short />
         </div>
       </header>
 
       <main id="conteudo">
-        {/* Abertura: a proposta em uma frase */}
+        {/* Abertura: o serviço em uma frase */}
         <section className="mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
           <p className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs font-medium text-muted">
             <span className="size-1.5 rounded-full bg-green" />
-            Atendimento pelo WhatsApp para empresas com time
+            Automação e IA no WhatsApp para médias e grandes empresas
           </p>
-          <h1 className="mt-5 max-w-3xl text-[2.4rem] font-bold leading-[1.08] sm:text-[3.4rem]">
-            Um WhatsApp para a empresa toda atender junto
+          <h1 className="mt-5 max-w-4xl text-[2.4rem] font-bold leading-[1.08] sm:text-[3.4rem]">
+            Implantamos automação e IA no atendimento da sua empresa
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            O HeyChat coloca as conversas do número da empresa numa caixa de entrada do time.
-            Cada conversa tem um responsável, fica no setor certo e mostra o histórico do cliente ao lado.
+            Entendemos como a sua empresa vende e atende pelo WhatsApp, organizamos o processo, colocamos as automações
+            e a IA para trabalhar e treinamos o seu time. Depois, acompanhamos os resultados com você todo mês.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <WhatsAppButton className="px-5 py-3" arrow />
-            <a href="#como-funciona" className="btn btn-outline px-5 py-3">Ver como funciona</a>
+            <CtaButton className="px-5 py-3" arrow />
+            <a href="#como-trabalhamos" className="btn btn-outline px-5 py-3">Ver como trabalhamos</a>
           </div>
 
           <div className="mt-12">
@@ -83,72 +99,116 @@ export default function Home() {
           </div>
         </section>
 
-        {/* O que o cliente ganha, em quatro frases */}
-        <section className="mx-auto max-w-6xl px-5 py-20 text-center">
-          <h2 className="mx-auto max-w-2xl text-3xl font-bold leading-tight sm:text-[2.6rem]">
-            Um número. O time inteiro.<br />Nenhuma conversa perdida.
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted">
-            Chega de celular passando de mão em mão e de cliente esperando porque ninguém viu a mensagem.
-          </p>
-          <ul className="mt-10 grid gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
-            {PROMISES.map(({ icon: Icon, text }) => (
-              <li key={text} className="rounded-2xl border border-line p-5">
+        {/* Problemas que resolvemos */}
+        <section id="problemas" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20">
+          <div className="text-center">
+            <h2 className="mx-auto max-w-3xl text-3xl font-bold leading-tight sm:text-[2.6rem]">
+              O WhatsApp da sua empresa está deixando dinheiro na mesa?
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted">
+              Quase toda empresa que vende pelo WhatsApp perde clientes nos mesmos pontos. A gente resolve cada um deles.
+            </p>
+          </div>
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {PROBLEMS.map(({ icon: Icon, title, text, fix }) => (
+              <li key={title} className="flex flex-col rounded-2xl border border-line p-5">
                 <span className="grid size-10 place-items-center rounded-xl bg-blue-soft text-blue"><Icon className="size-5" aria-hidden /></span>
-                <p className="mt-4 font-semibold leading-snug">{text}</p>
+                <h3 className="mt-4 font-semibold">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
+                <p className="mt-4 flex items-start gap-2 border-t border-line pt-4 text-sm font-medium">
+                  <Check className="mt-0.5 size-4 shrink-0 text-green" aria-hidden />{fix}
+                </p>
               </li>
             ))}
+            <li className="flex flex-col justify-center rounded-2xl bg-ink p-6 text-white">
+              <p className="text-xl font-semibold leading-snug">Mais vendas com a mesma equipe, e você enxergando tudo.</p>
+              <CtaButton className="mt-5 self-start px-4 py-2.5 text-sm" short />
+            </li>
           </ul>
         </section>
 
-        {/* Recursos, um por vez */}
-        <section id="recursos" className="mx-auto grid max-w-6xl scroll-mt-24 gap-16 px-5 pb-20 [&>*]:min-w-0">
-          <Feature
-            title="Cada conversa no setor certo"
-            text="Separe o atendimento em Vendas, Suporte, Financeiro ou o que fizer sentido. Passe a conversa para outra pessoa ou setor com um clique, e o cliente nem percebe a troca."
-            points={["Conversas abertas, pendentes e resolvidas", "Transferência para outra pessoa ou setor", "Respostas prontas: digite / e escolha o texto"]}
-            visual={<SectorsVisual />}
-          />
-          <Feature
-            reverse
-            title="O cliente inteiro do lado da conversa"
-            text="Ficha do contato, notas do time, tarefas e negócios em andamento ficam ao lado do chat. Quem pega a conversa já sabe com quem está falando."
-            points={["Negócios com etapa e valor", "Notas que só o time vê", "Tarefas com prazo"]}
-            visual={<ContactVisual />}
-          />
-          <Feature
-            title="Áudio, foto, arquivo e automações"
-            text="Ouça áudios, mande fotos e documentos e responda citando a mensagem do cliente. Para o que se repete, monte num mapa a automação: boas-vindas, perguntas e encaminhar para o setor."
-            points={["Player de áudio dentro da conversa", "Responder citando a mensagem", "Automações montadas num mapa visual"]}
-            visual={<MediaVisual />}
-          />
-        </section>
-
-        {/* Como funciona: bloco escuro */}
-        <section id="como-funciona" className="scroll-mt-24 px-3 sm:px-4">
+        {/* Como trabalhamos: bloco escuro */}
+        <section id="como-trabalhamos" className="scroll-mt-24 px-3 sm:px-4">
           <div className="mx-auto max-w-[78rem] rounded-[32px] bg-ink px-5 py-16 text-white sm:px-10 sm:py-20">
             <div className="mx-auto max-w-6xl">
-              <h2 className="text-center text-3xl font-bold leading-tight sm:text-[2.6rem]">Começa a funcionar no mesmo dia</h2>
-              <p className="mx-auto mt-4 max-w-lg text-center text-white/65">Três passos, sem técnico e sem trocar de número.</p>
-              <ol className="mt-12 grid gap-4 md:grid-cols-3">
-                {STEPS.map((s, i) => (
-                  <li key={s.title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-                    <span className="grid size-9 place-items-center rounded-full bg-blue text-sm font-bold">{i + 1}</span>
-                    <h3 className="mt-5 text-xl font-semibold">{s.title}</h3>
-                    <p className="mt-2 leading-relaxed text-white/65">{s.text}</p>
+              <h2 className="text-center text-3xl font-bold leading-tight sm:text-[2.6rem]">Como trabalhamos</h2>
+              <p className="mx-auto mt-4 max-w-lg text-center text-white/65">
+                Não entregamos um sistema e vamos embora. Fazemos a mudança acontecer junto com o seu time.
+              </p>
+              <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                {STEPS.map(({ icon: Icon, title, text }, i) => (
+                  <li key={title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                    <div className="flex items-center justify-between">
+                      <span className="grid size-9 place-items-center rounded-full bg-blue text-sm font-bold">{i + 1}</span>
+                      <Icon className="size-5 text-white/50" aria-hidden />
+                    </div>
+                    <h3 className="mt-5 text-xl font-semibold">{title}</h3>
+                    <p className="mt-2 leading-relaxed text-white/65">{text}</p>
                   </li>
                 ))}
               </ol>
-              <div className="mt-10 flex justify-center"><WhatsAppButton className="px-5 py-3" arrow /></div>
+              <div className="mt-10 flex justify-center"><CtaButton className="px-5 py-3" arrow /></div>
             </div>
           </div>
         </section>
 
-        {/* Controle para empresa com time */}
-        <section className="mx-auto max-w-6xl px-5 py-20">
+        {/* O que vem incluso */}
+        <section id="incluso" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:items-start">
             <div>
-              <h2 className="text-3xl font-bold leading-tight sm:text-[2.6rem]">Controle para empresa com time</h2>
+              <h2 className="text-3xl font-bold leading-tight sm:text-[2.6rem]">O que vem incluso</h2>
+              <p className="mt-4 max-w-md text-muted">
+                Um serviço completo: da primeira conversa ao acompanhamento de todo mês. O pacote é montado pelo tamanho da sua operação.
+              </p>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {INCLUDED.map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-start gap-3 rounded-2xl bg-soft p-4">
+                  <Icon className="mt-0.5 size-5 shrink-0 text-blue" aria-hidden />
+                  <span className="font-medium leading-snug">{text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* O sistema por dentro */}
+        <section id="sistema" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20">
+          <div className="mb-14 text-center">
+            <p className="text-sm font-semibold text-blue">A ferramenta que vem junto</p>
+            <h2 className="mx-auto mt-2 max-w-2xl text-3xl font-bold leading-tight sm:text-[2.6rem]">O HeyChat por dentro</h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted">
+              Tudo o que implantamos roda no HeyChat: o sistema onde o seu time atende, acompanha os clientes e vê as automações trabalhando.
+            </p>
+          </div>
+          <div className="grid gap-16 [&>*]:min-w-0">
+            <Feature
+              title="Cada conversa no setor certo"
+              text="Vendas, Suporte, Financeiro ou o que fizer sentido para a sua empresa. Cada número pode mandar as conversas para um setor, e a transferência é feita com um clique."
+              points={["Vários números de WhatsApp na mesma caixa", "Transferência para outra pessoa ou setor", "Respostas prontas: digite / e escolha o texto"]}
+              visual={<SectorsVisual />}
+            />
+            <Feature
+              reverse
+              title="O cliente inteiro do lado da conversa"
+              text="Ficha do contato, notas do time, tarefas e negócios em andamento ficam ao lado do chat. Quem pega a conversa já sabe com quem está falando."
+              points={["Negócios com etapa e valor", "Notas que só o time vê", "Tarefas com prazo"]}
+              visual={<ContactVisual />}
+            />
+            <Feature
+              title="Automações e IA trabalhando"
+              text="As automações que montamos para a sua empresa ficam num mapa visual: boas-vindas, triagem, perguntas e encaminhamento para o setor. Áudio, foto e arquivo funcionam dentro da conversa."
+              points={["Automações montadas num mapa visual", "IA que responde o combinado e chama uma pessoa", "Player de áudio e resposta citando a mensagem"]}
+              visual={<MediaVisual />}
+            />
+          </div>
+        </section>
+
+        {/* Controle */}
+        <section className="mx-auto max-w-6xl px-5 pb-20">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:items-start">
+            <div>
+              <h2 className="text-3xl font-bold leading-tight sm:text-[2.6rem]">Seus clientes ficam com a empresa</h2>
               <p className="mt-4 max-w-md text-muted">
                 Quanto mais gente atendendo, mais importa saber quem vê cada conversa e quem fez cada coisa.
               </p>
@@ -165,15 +225,15 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Planos */}
-        <section id="planos" className="mx-auto max-w-6xl scroll-mt-24 px-5">
+        {/* Chamada para o diagnóstico */}
+        <section id="diagnostico" className="mx-auto max-w-6xl scroll-mt-24 px-5">
           <div className="rounded-[28px] bg-blue-soft px-6 py-14 text-center sm:px-12">
-            <h2 className="text-3xl font-bold leading-tight sm:text-[2.6rem]">Um plano do tamanho do seu time</h2>
+            <h2 className="text-3xl font-bold leading-tight sm:text-[2.6rem]">Comece pelo diagnóstico</h2>
             <p className="mx-auto mt-4 max-w-xl text-muted">
-              Conte quantas pessoas atendem e quantas conversas chegam por mês.
-              Montamos o plano e mostramos o HeyChat funcionando com o seu caso.
+              Uma conversa sem custo para entender como a sua empresa atende hoje. Mostramos onde vocês perdem clientes
+              e o que dá para automatizar, e montamos uma proposta do tamanho da sua operação.
             </p>
-            <div className="mt-8 flex justify-center"><WhatsAppButton className="px-5 py-3" arrow /></div>
+            <div className="mt-8 flex justify-center"><CtaButton className="px-5 py-3" arrow /></div>
           </div>
         </section>
 
@@ -200,18 +260,19 @@ export default function Home() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
           <Logo />
-          <p className="text-sm text-faint">© {new Date().getFullYear()} HeyChat. Atendimento pelo WhatsApp para o time inteiro.</p>
+          <p className="text-sm text-faint">© {new Date().getFullYear()} HeyChat. Automação e IA no atendimento pelo WhatsApp.</p>
         </div>
       </footer>
     </>
   );
 }
 
-function WhatsAppButton({ className = "", arrow }: { className?: string; arrow?: boolean }): ReactNode {
+/** Botão principal do site: abre o WhatsApp do HeyChat com a mensagem pedindo o diagnóstico. */
+function CtaButton({ className = "", arrow, short }: { className?: string; arrow?: boolean; short?: boolean }): ReactNode {
   return (
     <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={`btn btn-primary ${className}`}>
       <MessageCircle className="size-4" aria-hidden />
-      Falar no WhatsApp
+      {short ? "Agendar diagnóstico" : "Agendar diagnóstico gratuito"}
       {arrow && <ArrowRight className="size-4" aria-hidden />}
     </a>
   );

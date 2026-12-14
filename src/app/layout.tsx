@@ -7,9 +7,9 @@ const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], weight
 const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "HeyChat | Um WhatsApp para a empresa toda atender junto",
+  title: "HeyChat | Automação e IA no atendimento da sua empresa",
   description:
-    "Um número de WhatsApp, várias pessoas atendendo, cada conversa no setor certo. Caixa de entrada do time, setores, respostas prontas, contatos e automações.",
+    "Implantamos automação e IA no atendimento pelo WhatsApp de médias e grandes empresas: diagnóstico, automações sob medida, treinamento do time e acompanhamento todo mês.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
